@@ -1,0 +1,8 @@
+﻿13:02:23             Trace  -------> Log File Created
+13:02:27             Trace  -------> Opening applications...
+13:02:40             Trace  -------> Checking for inputfile in S drive
+13:02:41             Trace  -------> Inputfile  found in S drive
+13:04:44             Trace  -------> Writing air accrual template file
+13:06:36             Trace  -------> Moving Trn file to S drive
+13:06:49             Error  -------> QC check is Successful Input file matches the TRN file
+13:06:49             Trace  -------> QC file is moved to S drive

@@ -1,0 +1,449 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="GetHandBackFile" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:upa="clr-namespace:UiPathTeam.PGPEncryption.Activities;assembly=UiPathTeam.PGPEncryption.Activities" xmlns:w="clr-namespace:WinSCP;assembly=WinSCP" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property sap2010:Annotation.AnnotationText="Dictionary structure to store configuration data of the process (settings, constants and assets)." Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="in_LogFilePath" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1775,3085</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>GetHandBackFile_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="72">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Windows</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Windows.Media</x:String>
+      <x:String>System.Windows.Media.Animation</x:String>
+      <x:String>System.Windows.Threading</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPathTeam.PGPEncryption.Activities</x:String>
+      <x:String>WinSCP</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="128">
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Net.HttpListener</AssemblyReference>
+      <AssemblyReference>System.Net.NameResolution</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.Net.Requests</AssemblyReference>
+      <AssemblyReference>System.Net.ServicePoint</AssemblyReference>
+      <AssemblyReference>System.Net.WebClient</AssemblyReference>
+      <AssemblyReference>System.Net.WebHeaderCollection</AssemblyReference>
+      <AssemblyReference>System.Net.WebProxy</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.ViewModels</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>UiPathTeam.PGPEncryption.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>WinSCP</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="EncryptAndUpload" sap:VirtualizedContainerService.HintSize="1775.2,2731.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_HandBacktable" />
+      <Variable x:TypeArguments="x:String" Name="lastFileSentDate" />
+      <Variable x:TypeArguments="x:Boolean" Name="FileToBeProcessed" />
+      <Variable x:TypeArguments="x:Boolean" Name="encryptedFile" />
+      <Variable x:TypeArguments="x:Boolean" Name="sDriveWinscpPath" />
+      <Variable x:TypeArguments="x:String" Name="qcFileCreationDate" />
+      <Variable x:TypeArguments="x:Boolean" Name="trnFile_Uploaded" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:PathExists Resource="{x:Null}" DisplayName="Path Exists - Approved QC file " Exists="[FileToBeProcessed]" sap:VirtualizedContainerService.HintSize="1775.2,148" sap2010:WorkflowViewState.IdRef="PathExists_1" Path="[Path.Combine(in_Config(&quot;inputFilePath&quot;).ToString.Replace(&quot;yyyy&quot;,Now.ToString(&quot;yyyy&quot;)).Replace(&quot;YYYYMMDD&quot;,Now.ToString(&quot;yyyyMMdd&quot;)),in_Config(&quot;TrnFileName&quot;).ToString.Replace(&quot;YYYYMMDD&quot;,Now.ToString(&quot;yyyyMMdd&quot;)))]" PathType="File" />
+    <ui:PathExists Resource="{x:Null}" DisplayName="Path Exists - S drive Winscp" Exists="[sDriveWinscpPath]" sap:VirtualizedContainerService.HintSize="1775.2,148" sap2010:WorkflowViewState.IdRef="PathExists_2" Path="[Path.Combine(in_Config(&quot;inputFilePath&quot;).ToString.Replace(&quot;yyyy&quot;,Now.ToString(&quot;yyyy&quot;)).Replace(&quot;YYYYMMDD&quot;,now.ToString(&quot;yyyyMMdd&quot;)),in_Config(&quot;WinSCPUploadFolderName&quot;).ToString)]" PathType="Folder" />
+    <If Condition="[sDriveWinscpPath]" DisplayName="If - S Drive" sap:VirtualizedContainerService.HintSize="1775.2,320" sap2010:WorkflowViewState.IdRef="If_3">
+      <If.Then>
+        <ui:Comment sap:VirtualizedContainerService.HintSize="334.4,56" sap2010:WorkflowViewState.IdRef="Comment_1" Text="// Nothing to Execute" />
+      </If.Then>
+      <If.Else>
+        <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Folder - Create date folder" sap:VirtualizedContainerService.HintSize="334.4,80.8" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Path="[Path.Combine(in_Config(&quot;inputFilePath&quot;).ToString.Replace(&quot;yyyy&quot;,Now.ToString(&quot;yyyy&quot;)).Replace(&quot;YYYYMMDD&quot;,now.ToString(&quot;yyyyMMdd&quot;)),in_Config(&quot;WinSCPUploadFolderName&quot;).ToString)]" />
+      </If.Else>
+    </If>
+    <ui:PathExists Resource="{x:Null}" DisplayName="Path Exists" Exists="[trnFile_Uploaded]" sap:VirtualizedContainerService.HintSize="1775.2,148" sap2010:WorkflowViewState.IdRef="PathExists_3" Path="[Path.Combine(in_Config(&quot;inputFilePath&quot;).ToString.Replace(&quot;yyyy&quot;,Now.ToString(&quot;yyyy&quot;)).Replace(&quot;YYYYMMDD&quot;,now.ToString(&quot;yyyyMMdd&quot;)),in_Config(&quot;WinSCPUploadFolderName&quot;).ToString,in_Config(&quot;TrnFileName&quot;).ToString.Replace(&quot;YYYYMMDD&quot;,now.ToString(&quot;yyyyMMdd&quot;)).Replace(&quot;.trn&quot;,&quot;.trn.pgp&quot;))]" PathType="File" />
+    <If Condition="[trnFile_Uploaded]" DisplayName="If - check if TRN file is already Uploaded" sap:VirtualizedContainerService.HintSize="1775.2,340.8" sap2010:WorkflowViewState.IdRef="If_5">
+      <If.Then>
+        <Throw DisplayName="Throw - TRN file is already Uploaded" Exception="[New BusinessRuleException(&quot;TRN file is already Uploaded &quot;)]" sap:VirtualizedContainerService.HintSize="449.6,90.4" sap2010:WorkflowViewState.IdRef="Throw_4" />
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,89.6" sap2010:WorkflowViewState.IdRef="Sequence_10">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </If.Else>
+    </If>
+    <If Condition="[FileToBeProcessed]" DisplayName="If - Approved QC file " sap:VirtualizedContainerService.HintSize="1775.2,461.6" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <upa:EncryptFile Overwrite="{x:Null}" Status="{x:Null}" DisplayName="Encrypt File" FileIn="[Path.Combine(in_Config(&quot;inputFilePath&quot;).ToString.Replace(&quot;yyyy&quot;,Now.ToString(&quot;yyyy&quot;)).Replace(&quot;YYYYMMDD&quot;,Now.ToString(&quot;yyyyMMdd&quot;)),in_Config(&quot;TrnFileName&quot;).ToString.Replace(&quot;YYYYMMDD&quot;,Now.ToString(&quot;yyyyMMdd&quot;)))]" FileOut="[Path.Combine(in_Config(&quot;inputFilePath&quot;).ToString.Replace(&quot;yyyy&quot;,Now.ToString(&quot;yyyy&quot;)).Replace(&quot;YYYYMMDD&quot;,now.ToString(&quot;yyyyMMdd&quot;)),in_Config(&quot;WinSCPUploadFolderName&quot;).ToString,in_Config(&quot;TrnFileName&quot;).ToString.Replace(&quot;YYYYMMDD&quot;,now.ToString(&quot;yyyyMMdd&quot;)).Replace(&quot;.trn&quot;,&quot;.trn.pgp&quot;))]" FilePublicKey="[in_Config(&quot;PGP_PubKey_Path&quot;).ToString]" sap:VirtualizedContainerService.HintSize="334.4,188" sap2010:WorkflowViewState.IdRef="EncryptFile_1" Result="[encryptedFile]" />
+      </If.Then>
+      <If.Else>
+        <Throw DisplayName="Throw - Approve QC File does not Exist" Exception="[New SystemException(&quot;Approved QC trn File does not Exist  in &quot;+Path.Combine(in_Config(&quot;inputFilePath&quot;).ToString.Replace(&quot;YYYYMMDD&quot;,Now.ToString(&quot;yyyyMMdd&quot;)),in_Config(&quot;TrnFileName&quot;).ToString.Replace(&quot;YYYYMMDD&quot;,Now.ToString(&quot;yyyyMMdd&quot;)))+&quot;Path&quot;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_1" />
+      </If.Else>
+    </If>
+    <If Condition="[encryptedFile]" DisplayName="If - Encrypt Sucessful" sap:VirtualizedContainerService.HintSize="1775.2,1141.6" sap2010:WorkflowViewState.IdRef="If_2">
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,899.2" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <Sequence.Variables>
+            <Variable x:TypeArguments="x:String" Name="user" />
+            <Variable x:TypeArguments="ss:SecureString" Name="pass" />
+          </Sequence.Variables>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="[in_Config(&quot;WinSCPCredentials&quot;).ToString]" CacheStrategy="None" DisplayName="Get Credential - WinSCP" sap:VirtualizedContainerService.HintSize="416,175.2" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1" Password="[pass]" Username="[user]" />
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="WinSCP_Login.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="416,145.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Modules\Win Scp\WinSCP_Login.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="in_WinSCPAppPath">[in_Config("WinSCPAppPath").ToString]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_WinSCPUsername">[user]</InArgument>
+              <InArgument x:TypeArguments="ss:SecureString" x:Key="in_WinSCPPassword">[pass]</InArgument>
+              <InArgument x:TypeArguments="x:Int32" x:Key="in_Timeout">5000</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_WinSCPHostName">[in_Config("WinScpHostName").ToString]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_WinSCPPortNum">[in_Config("WinScpPortNo").ToString]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="416,56.8" sap2010:WorkflowViewState.IdRef="CommentOut_6">
+            <ui:CommentOut.Body>
+              <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,344" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <w:WinSCP_Login sap:VirtualizedContainerService.HintSize="388,52" sap2010:WorkflowViewState.IdRef="WinSCP_Login_1" in_ConnectionName="[in_Config(&quot;WinSCPConnectionName&quot;).ToString]" in_Timeout="5000" in_WinSCPAppPath="[in_Config(&quot;WinSCPAppPath&quot;).ToString]" in_WinSCPPassword="[pass]" in_WinSCPUsername="[user]">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </w:WinSCP_Login>
+                <w:WinSCP_UploadFile sap:VirtualizedContainerService.HintSize="388,141" sap2010:WorkflowViewState.IdRef="WinSCP_UploadFile_1" in_FilePath="[Path.Combine(in_Config(&quot;inputFilePath&quot;).ToString.Replace(&quot;yyyy&quot;,Now.ToString(&quot;yyyy&quot;)).Replace(&quot;YYYYMMDD&quot;,now.ToString(&quot;yyyyMMdd&quot;)),in_Config(&quot;WinSCPUploadFolderName&quot;).ToString)]" in_RetryInterval="00:00:30" in_RetryNumber="5" in_Timeout="15000" in_UploadDirectory="/IN" />
+              </Sequence>
+            </ui:CommentOut.Body>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:CommentOut>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="WinSCP_UploadFile.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="416,145.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="Modules\Win Scp\WinSCP_UploadFile.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:Int32" x:Key="in_Timeout">5000</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_FilePath">[Path.Combine(in_Config("inputFilePath").ToString.Replace("yyyy",Now.ToString("yyyy")).Replace("YYYYMMDD",now.ToString("yyyyMMdd")),in_Config("WinSCPUploadFolderName").ToString)]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_UploadDirectory">/IN</InArgument>
+              <InArgument x:TypeArguments="x:TimeSpan" x:Key="in_RetryInterval">00:00:30</InArgument>
+              <InArgument x:TypeArguments="x:Int32" x:Key="in_RetryNumber">5</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <Delay Duration="00:00:10" sap:VirtualizedContainerService.HintSize="416,122.4" sap2010:WorkflowViewState.IdRef="Delay_1" />
+          <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="416,56.8" sap2010:WorkflowViewState.IdRef="CommentOut_5">
+            <ui:CommentOut.Body>
+              <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="721,1940" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Sequence DisplayName="Upload file to WinSCP" sap:VirtualizedContainerService.HintSize="679,1848" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                  <Sequence.Variables>
+                    <Variable x:TypeArguments="x:Boolean" Name="trnFileExists" />
+                  </Sequence.Variables>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Logging_LogMessage workflow - Log File Created" sap:VirtualizedContainerService.HintSize="637,112" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Modules\Logging\Logging_LogMessage.xaml">
+                    <ui:InvokeWorkflowFile.Arguments>
+                      <InArgument x:TypeArguments="x:String" x:Key="in_LogFilePath">[in_LogFilePath]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="in_Message">Uploading Trn file to WinSCP</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="in_Type">Trace</InArgument>
+                    </ui:InvokeWorkflowFile.Arguments>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:InvokeWorkflowFile>
+                  <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type Into 'combo box'" sap:VirtualizedContainerService.HintSize="637,134" sap2010:WorkflowViewState.IdRef="TypeInto_3" Text="/IN[k(enter)]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="6e35daa6-4c93-4557-9a15-537bb340beca" InformativeScreenshot="1d5e174923a6e4740841de77792f0154" Selector="&lt;wnd app='winscp.exe' cls='TScpExplorerForm' title='*glcdatahub.comarch.com - WinSCP' /&gt;&#xA;&lt;wnd cls='TTBXToolbar' title='Address' /&gt;&#xA;&lt;ctrl name='Address' role='tool bar' /&gt;&#xA;&lt;ctrl role='combo box' /&gt;&#xA;">
+                        <ui:Target.TimeoutMS>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:Target.TimeoutMS>
+                        <ui:Target.WaitForReady>
+                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                        </ui:Target.WaitForReady>
+                      </ui:Target>
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'Synchronize'" sap:VirtualizedContainerService.HintSize="637,106" sap2010:WorkflowViewState.IdRef="Click_1" KeyModifiers="None" MouseButton="BTN_LEFT">
+                    <ui:Click.CursorPosition>
+                      <ui:CursorPosition Position="Center">
+                        <ui:CursorPosition.OffsetX>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:CursorPosition.OffsetX>
+                        <ui:CursorPosition.OffsetY>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:CursorPosition.OffsetY>
+                      </ui:CursorPosition>
+                    </ui:Click.CursorPosition>
+                    <ui:Click.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="435fe908-29aa-4f47-aeb6-a3a0e8d656d9" InformativeScreenshot="4186e6c1f56bf80581b919d86aa5101a" Selector="&lt;wnd app='winscp.exe' cls='TScpExplorerForm' title='IN - glcdatahub.comarch.com - WinSCP' /&gt;&#xA;&lt;wnd cls='TTBXToolbar' title='Commands' /&gt;&#xA;&lt;ctrl name='Commands' role='tool bar' /&gt;&#xA;&lt;ctrl name='Synchronize' role='push button' text='Synchronize' /&gt;&#xA;">
+                        <ui:Target.TimeoutMS>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:Target.TimeoutMS>
+                        <ui:Target.WaitForReady>
+                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                        </ui:Target.WaitForReady>
+                      </ui:Target>
+                    </ui:Click.Target>
+                  </ui:Click>
+                  <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type Into 'Local Directory'" sap:VirtualizedContainerService.HintSize="637,134" sap2010:WorkflowViewState.IdRef="TypeInto_1" Text="[Path.Combine(in_Config(&quot;inputFilePath&quot;).ToString.Replace(&quot;YYYYMMDD&quot;,qcFileCreationDate),in_Config(&quot;WinSCPUploadFolderName&quot;).ToString)]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="ac89cfee-f05c-4de9-8d31-8a80197e9821" InformativeScreenshot="90a23df5dc19d93a3947a802fc75728a" Selector="&lt;wnd app='winscp.exe' cls='TFullSynchronizeDialog' title='Synchronize' /&gt;&#xA;&lt;wnd cls='TGroupBox' title='Directories' aaname='Directories' /&gt;&#xA;&lt;wnd cls='Edit' /&gt;&#xA;">
+                        <ui:Target.TimeoutMS>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:Target.TimeoutMS>
+                        <ui:Target.WaitForReady>
+                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                        </ui:Target.WaitForReady>
+                      </ui:Target>
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type Into 'Remote Directory'" sap:VirtualizedContainerService.HintSize="637,134" sap2010:WorkflowViewState.IdRef="TypeInto_2" Text="/IN">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="af981a63-bd1a-49d4-8f81-e03e2eca2964" InformativeScreenshot="12743cec519c50eeda56c63e5ee06c72" Selector="&lt;wnd app='winscp.exe' cls='TFullSynchronizeDialog' title='Synchronize' /&gt;&#xA;&lt;wnd cls='TGroupBox' title='Directories' aaname='Directories' /&gt;&#xA;&lt;wnd cls='Edit' idx='2' /&gt;&#xA;">
+                        <ui:Target.TimeoutMS>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:Target.TimeoutMS>
+                        <ui:Target.WaitForReady>
+                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                        </ui:Target.WaitForReady>
+                      </ui:Target>
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'ok'" sap:VirtualizedContainerService.HintSize="637,106" sap2010:WorkflowViewState.IdRef="Click_2" KeyModifiers="None" MouseButton="BTN_LEFT">
+                    <ui:Click.CursorPosition>
+                      <ui:CursorPosition Position="Center">
+                        <ui:CursorPosition.OffsetX>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:CursorPosition.OffsetX>
+                        <ui:CursorPosition.OffsetY>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:CursorPosition.OffsetY>
+                      </ui:CursorPosition>
+                    </ui:Click.CursorPosition>
+                    <ui:Click.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="04f46b95-4054-4851-b2ef-a7412ec1e2e3" InformativeScreenshot="99ca94a4e540ce103a9e812fbd6e926f" Selector="&lt;wnd app='winscp.exe' cls='TFullSynchronizeDialog' title='Synchronize' /&gt;&lt;wnd cls='TButton' title='OK' /&gt;">
+                        <ui:Target.TimeoutMS>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:Target.TimeoutMS>
+                        <ui:Target.WaitForReady>
+                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                        </ui:Target.WaitForReady>
+                      </ui:Target>
+                    </ui:Click.Target>
+                  </ui:Click>
+                  <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'Checklist ok'" sap:VirtualizedContainerService.HintSize="637,106" sap2010:WorkflowViewState.IdRef="Click_3" KeyModifiers="None" MouseButton="BTN_LEFT">
+                    <ui:Click.CursorPosition>
+                      <ui:CursorPosition Position="Center">
+                        <ui:CursorPosition.OffsetX>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:CursorPosition.OffsetX>
+                        <ui:CursorPosition.OffsetY>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:CursorPosition.OffsetY>
+                      </ui:CursorPosition>
+                    </ui:Click.CursorPosition>
+                    <ui:Click.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="db3d026a-e6b6-4378-ab4d-873178fac333" InformativeScreenshot="3f5ea766df38c8c805bd7dcccdcaba01" Selector="&lt;wnd app='winscp.exe' cls='TSynchronizeChecklistDialog' title='Synchronization checklist' /&gt;&#xA;&lt;wnd cls='TButton' title='OK' /&gt;&#xA;">
+                        <ui:Target.TimeoutMS>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:Target.TimeoutMS>
+                        <ui:Target.WaitForReady>
+                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                        </ui:Target.WaitForReady>
+                      </ui:Target>
+                    </ui:Click.Target>
+                  </ui:Click>
+                  <ui:UiElementExists DisplayName="Element Exists 'Trn File exist'" Exists="[trnFileExists]" sap:VirtualizedContainerService.HintSize="637,106" sap2010:WorkflowViewState.IdRef="UiElementExists_1">
+                    <ui:UiElementExists.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="b3180c20-a30a-4ba5-a211-7d5e5196ccc0" InformativeScreenshot="dca8817a38c3e56f7a458ddf92b6380c" Selector="&lt;wnd app='winscp.exe' cls='TScpExplorerForm' title='IN - glcdatahub.comarch.com - WinSCP' /&gt;&#xA;&lt;wnd cls='TUnixDirView' /&gt;&#xA;&lt;ctrl name='AIR_TRN_*_10_00_00_EY.trn.pgp' /&gt;&#xA;">
+                        <ui:Target.TimeoutMS>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:Target.TimeoutMS>
+                        <ui:Target.WaitForReady>
+                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                        </ui:Target.WaitForReady>
+                      </ui:Target>
+                    </ui:UiElementExists.Target>
+                  </ui:UiElementExists>
+                  <If Condition="[trnFileExists]" DisplayName="If - Trn file exists" sap:VirtualizedContainerService.HintSize="637,498" sap2010:WorkflowViewState.IdRef="If_4">
+                    <If.Then>
+                      <Sequence sap:VirtualizedContainerService.HintSize="392,350" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Logging_LogMessage workflow - Log File Created" sap:VirtualizedContainerService.HintSize="350,112" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Modules\Logging\Logging_LogMessage.xaml">
+                          <ui:InvokeWorkflowFile.Arguments>
+                            <InArgument x:TypeArguments="x:String" x:Key="in_LogFilePath">[in_LogFilePath]</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="in_Message">Trn file uploaded to WinSCP Sucessfully</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="in_Type">Trace</InArgument>
+                          </ui:InvokeWorkflowFile.Arguments>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:InvokeWorkflowFile>
+                        <ui:Click AlterIfDisabled="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DelayBefore="10000" DisplayName="Click 'Refresh'" sap:VirtualizedContainerService.HintSize="350,106" sap2010:WorkflowViewState.IdRef="Click_4" KeyModifiers="None" MouseButton="BTN_LEFT">
+                          <ui:Click.CursorPosition>
+                            <ui:CursorPosition Position="Center">
+                              <ui:CursorPosition.OffsetX>
+                                <InArgument x:TypeArguments="x:Int32" />
+                              </ui:CursorPosition.OffsetX>
+                              <ui:CursorPosition.OffsetY>
+                                <InArgument x:TypeArguments="x:Int32" />
+                              </ui:CursorPosition.OffsetY>
+                            </ui:CursorPosition>
+                          </ui:Click.CursorPosition>
+                          <ui:Click.Target>
+                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="39fd8ed1-414d-40c9-9f77-fe5547a7b98c" InformativeScreenshot="9067fe43e2622b2733a5d34be8b6e8b7" Selector="&lt;wnd app='winscp.exe' cls='TScpExplorerForm' title='IN - glcdatahub.comarch.com - WinSCP' /&gt;&lt;wnd cls='TTBXToolbar' title='Commands' /&gt;&lt;ctrl name='Commands' role='tool bar' /&gt;&lt;ctrl name='Refresh' role='push button' /&gt;">
+                              <ui:Target.TimeoutMS>
+                                <InArgument x:TypeArguments="x:Int32" />
+                              </ui:Target.TimeoutMS>
+                              <ui:Target.WaitForReady>
+                                <InArgument x:TypeArguments="ui:WaitForReady" />
+                              </ui:Target.WaitForReady>
+                            </ui:Target>
+                          </ui:Click.Target>
+                        </ui:Click>
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Throw DisplayName="Throw - Failed to upload the file in WinSCP" Exception="[New SystemException(&quot;Failed to upload the file in WinSCP&quot;)]" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Throw_3" />
+                    </If.Else>
+                  </If>
+                </Sequence>
+              </Sequence>
+            </ui:CommentOut.Body>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:CommentOut>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="WinSCP_Logout.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="416,136.8" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="Modules\Win Scp\WinSCP_Logout.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:Int32" x:Key="in_Timeout">5000</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Throw DisplayName="Throw -Failed to Encrypt the file" Exception="[New SystemException(&quot;Failed to Encrypt the file&quot;)]" sap:VirtualizedContainerService.HintSize="449.6,90.4" sap2010:WorkflowViewState.IdRef="Throw_2" />
+      </If.Else>
+    </If>
+  </Sequence>
+</Activity>

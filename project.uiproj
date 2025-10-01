@@ -1,0 +1,6 @@
+{
+  "Name": "ProactiveRetroClaims",
+  "ProjectType": "Process",
+  "Description": "Extracting and formatting the data to be sent to COMARCH and Conducting Quality Control on the file by creating the QC data.",
+  "MainFile": "Main.xaml"
+}

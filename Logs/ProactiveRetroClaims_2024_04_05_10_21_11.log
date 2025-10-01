@@ -1,0 +1,18 @@
+﻿10:21:11             Trace  -------> Log File Created
+10:21:14             Trace  -------> Opening applications...
+10:21:48             Trace  -------> Checking for Hand Back file in the WinSCP
+10:22:31             Trace  -------> Downloading Hand Back file from WinSCP for the Date 10032024
+10:22:34             Trace  -------> Downloading Hand Back file from WinSCP for the Date 11032024
+10:22:37             Trace  -------> Downloading Hand Back file from WinSCP for the Date 12032024
+10:22:38             Trace  -------> Downloading Hand Back file from WinSCP for the Date 13032024
+10:22:39             Trace  -------> Downloading Hand Back file from WinSCP for the Date 14032024
+10:23:04             Trace  -------> Downloading Hand Back file from WinSCP for the Date 15032024
+10:23:05             Trace  -------> Downloading Hand Back file from WinSCP for the Date 16032024
+10:23:06             Trace  -------> Downloading Hand Back file from WinSCP for the Date 17032024
+10:23:07             Trace  -------> Downloading Hand Back file from WinSCP for the Date 18032024
+10:23:09             Trace  -------> Downloading Hand Back file from WinSCP for the Date 19032024
+10:23:09             Trace  -------> Downloading Hand Back file from WinSCP for the Date 20032024
+10:23:46             Trace  -------> Decrypting Handback file
+10:33:22             Trace  -------> HandBack file placed in S Drive path
+10:34:02             Trace  -------> HandBack file placed in S Drive path
+10:36:19             Trace  -------> Checking for inputfile in S drive

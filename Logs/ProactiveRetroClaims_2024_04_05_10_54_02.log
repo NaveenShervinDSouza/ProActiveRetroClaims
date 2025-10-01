@@ -1,0 +1,26 @@
+﻿10:54:02             Trace  -------> Log File Created
+10:54:05             Trace  -------> Opening applications...
+10:54:37             Trace  -------> Checking for Hand Back file in the WinSCP
+10:56:03             Trace  -------> Downloading Hand Back file from WinSCP for the Date 10032024
+10:56:07             Trace  -------> Handback file not found for the date 10032024
+10:56:07             Trace  -------> Downloading Hand Back file from WinSCP for the Date 11032024
+10:56:09             Trace  -------> Handback file not found for the date 11032024
+10:56:09             Trace  -------> Downloading Hand Back file from WinSCP for the Date 12032024
+10:56:10             Trace  -------> Handback file not found for the date 12032024
+10:56:10             Trace  -------> Downloading Hand Back file from WinSCP for the Date 13032024
+10:56:11             Trace  -------> Handback file not found for the date 13032024
+10:56:11             Trace  -------> Downloading Hand Back file from WinSCP for the Date 14032024
+10:56:12             Trace  -------> Handback file not found for the date 14032024
+10:56:12             Trace  -------> Downloading Hand Back file from WinSCP for the Date 15032024
+10:56:14             Trace  -------> Handback file not found for the date 15032024
+10:56:14             Trace  -------> Downloading Hand Back file from WinSCP for the Date 16032024
+10:56:15             Trace  -------> Handback file not found for the date 16032024
+10:56:15             Trace  -------> Downloading Hand Back file from WinSCP for the Date 17032024
+10:56:29             Trace  -------> Handback file not found for the date 17032024
+10:56:29             Trace  -------> Downloading Hand Back file from WinSCP for the Date 18032024
+10:56:31             Trace  -------> Handback file not found for the date 18032024
+10:56:31             Trace  -------> Downloading Hand Back file from WinSCP for the Date 19032024
+10:56:35             Trace  -------> Handback file not found for the date 19032024
+10:56:35             Trace  -------> Downloading Hand Back file from WinSCP for the Date 20032024
+10:56:38             Trace  -------> Handback file not found for the date 20032024
+10:56:40             Trace  -------> Checking for inputfile in S drive

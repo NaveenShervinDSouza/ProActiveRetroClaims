@@ -1,0 +1,9 @@
+﻿15:40:17             Trace  -------> Log File Created
+15:40:19             Trace  -------> Opening applications...
+15:41:04             Trace  -------> Checking for Hand Back file in the WinSCP
+15:41:51             Trace  -------> Checking for inputfile in S drive
+15:41:53             Trace  -------> Inputfile  found in S drive
+15:42:01             Trace  -------> Writing air accrual template file
+15:42:07             Trace  -------> Moving Trn file to S drive
+15:43:32             Error  -------> QC check is Successful Input file matches the TRN file
+15:45:09             Trace  -------> QC file is moved to S drive

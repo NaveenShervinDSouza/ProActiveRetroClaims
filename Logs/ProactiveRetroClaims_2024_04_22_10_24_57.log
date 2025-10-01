@@ -1,0 +1,7 @@
+﻿10:24:57             Trace  -------> Log File Created
+10:25:00             Trace  -------> Opening applications...
+10:25:24             Trace  -------> Checking for Hand Back file in the WinSCP
+10:25:45             Trace  -------> Downloading Hand Back file from WinSCP for the Date 14042024
+10:25:47             Trace  -------> Downloading Hand Back file from WinSCP for the Date 15042024
+10:25:48             Trace  -------> Downloading Hand Back file from WinSCP for the Date 16042024
+10:26:14             Trace  -------> Decrypting Handback file

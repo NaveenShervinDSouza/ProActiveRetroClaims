@@ -1,0 +1,7 @@
+﻿10:48:43             Trace  -------> Log File Created
+10:48:59             Trace  -------> Opening applications...
+10:49:39             Trace  -------> Checking for Hand Back file in the WinSCP
+10:49:46             Trace  -------> Checking for inputfile in S drive
+10:49:47             Trace  -------> Inputfile  found in S drive
+10:51:28             Trace  -------> Writing air accrual template file
+10:52:47             Trace  -------> Moving Trn file to S drive

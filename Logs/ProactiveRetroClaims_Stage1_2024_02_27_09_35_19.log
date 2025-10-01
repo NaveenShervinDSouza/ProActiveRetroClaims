@@ -1,0 +1,45 @@
+﻿09:35:20             Trace  -------> Log File Created
+09:35:37             Trace  -------> Opening applications...
+09:36:16             Trace  -------> Checking for Hand Back file in the WinSCP
+09:37:06             Trace  -------> Downloading Hand Back file from WinSCP for the Date 20012024
+09:37:06             Trace  -------> Downloading Hand Back file from WinSCP for the Date 21012024
+09:37:08             Trace  -------> Downloading Hand Back file from WinSCP for the Date 22012024
+09:37:09             Trace  -------> Downloading Hand Back file from WinSCP for the Date 23012024
+09:37:10             Trace  -------> Downloading Hand Back file from WinSCP for the Date 24012024
+09:37:11             Trace  -------> Downloading Hand Back file from WinSCP for the Date 25012024
+09:37:12             Trace  -------> Downloading Hand Back file from WinSCP for the Date 26012024
+09:37:13             Trace  -------> Downloading Hand Back file from WinSCP for the Date 27012024
+09:37:14             Trace  -------> Downloading Hand Back file from WinSCP for the Date 28012024
+09:37:14             Trace  -------> Downloading Hand Back file from WinSCP for the Date 29012024
+09:37:15             Trace  -------> Downloading Hand Back file from WinSCP for the Date 30012024
+09:37:16             Trace  -------> Downloading Hand Back file from WinSCP for the Date 31012024
+09:37:17             Trace  -------> Downloading Hand Back file from WinSCP for the Date 01022024
+09:37:18             Trace  -------> Downloading Hand Back file from WinSCP for the Date 02022024
+09:37:19             Trace  -------> Downloading Hand Back file from WinSCP for the Date 03022024
+09:37:19             Trace  -------> Downloading Hand Back file from WinSCP for the Date 04022024
+09:37:20             Trace  -------> Downloading Hand Back file from WinSCP for the Date 05022024
+09:37:21             Trace  -------> Downloading Hand Back file from WinSCP for the Date 06022024
+09:37:22             Trace  -------> Downloading Hand Back file from WinSCP for the Date 07022024
+09:37:23             Trace  -------> Downloading Hand Back file from WinSCP for the Date 08022024
+09:37:24             Trace  -------> Downloading Hand Back file from WinSCP for the Date 09022024
+09:37:24             Trace  -------> Downloading Hand Back file from WinSCP for the Date 10022024
+09:37:25             Trace  -------> Downloading Hand Back file from WinSCP for the Date 11022024
+09:37:26             Trace  -------> Downloading Hand Back file from WinSCP for the Date 12022024
+09:37:27             Trace  -------> Downloading Hand Back file from WinSCP for the Date 13022024
+09:37:28             Trace  -------> Downloading Hand Back file from WinSCP for the Date 14022024
+09:37:28             Trace  -------> Downloading Hand Back file from WinSCP for the Date 15022024
+09:37:29             Trace  -------> Downloading Hand Back file from WinSCP for the Date 16022024
+09:37:30             Trace  -------> Downloading Hand Back file from WinSCP for the Date 17022024
+09:37:31             Trace  -------> Downloading Hand Back file from WinSCP for the Date 18022024
+09:37:32             Trace  -------> Downloading Hand Back file from WinSCP for the Date 19022024
+09:37:33             Trace  -------> Downloading Hand Back file from WinSCP for the Date 20022024
+09:37:33             Trace  -------> Downloading Hand Back file from WinSCP for the Date 21022024
+09:37:34             Trace  -------> Downloading Hand Back file from WinSCP for the Date 22022024
+09:37:35             Trace  -------> Downloading Hand Back file from WinSCP for the Date 23022024
+09:38:40             Trace  -------> Decrypting Handback file
+09:42:21             Trace  -------> HandBack file placed in S Drive path
+09:42:47             Trace  -------> Checking for inputfile in S drive
+09:44:26             Trace  -------> Checking for inputfile in S drive
+09:44:28             Trace  -------> Inputfile  found in S drive
+09:46:11             Trace  -------> Writing air accrual template file
+09:47:19             Trace  -------> Moving Trn file to S drive
